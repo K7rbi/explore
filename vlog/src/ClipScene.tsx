@@ -11,12 +11,15 @@ export const ClipScene: React.FC<ClipSceneProps> = ({ src, label }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
 
-  const labelOpacity = interpolate(
-    frame,
-    [fps * 0.3, fps * 0.8, durationInFrames - fps * 0.5, durationInFrames - fps * 0.1],
-    [0, 1, 1, 0],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
-  );
+  const mid = durationInFrames / 2;
+  const r0 = Math.min(fps * 0.3, mid - 2);
+  const r1 = Math.min(fps * 0.8, mid - 1);
+  const r2 = Math.max(durationInFrames - fps * 0.5, mid);
+  const r3 = Math.max(durationInFrames - fps * 0.1, mid + 1);
+  const labelOpacity = interpolate(frame, [r0, r1, r2, r3], [0, 1, 1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
   return (
     <div style={{ position: "absolute", inset: 0, background: "#000" }}>

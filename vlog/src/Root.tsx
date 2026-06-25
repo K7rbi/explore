@@ -17,9 +17,10 @@ const CLIPS = [
 ];
 
 const calculateMetadata: CalculateMetadataFunction<MiniVlogProps> = async () => {
-  const durations = await Promise.all(
-    CLIPS.map((c) => getVideoDuration(staticFile(c))),
+  const raw = await Promise.all(
+    CLIPS.map((c) => getVideoDuration(staticFile(c)).catch(() => 0)),
   );
+  const durations = raw.map((d) => (d && d > 0 ? d : 1));
 
   const clipFrames = durations.map((d) => Math.max(1, Math.round(d * FPS)));
   const titleFrames = Math.round(TITLE_DURATION_SEC * FPS);

@@ -51,8 +51,9 @@ export const MiniVlog: React.FC<MiniVlogProps> = ({ clipDurations }) => {
 
         {/* Video clips */}
         {clips.map((clip, i) => {
+          // Each clip must be longer than the adjacent transition
           const durationFrames = Math.max(
-            1,
+            TRANSITION_FRAMES + 1,
             Math.round((clipDurations[i] ?? 5) * FPS),
           );
           const isLast = i === clips.length - 1;
